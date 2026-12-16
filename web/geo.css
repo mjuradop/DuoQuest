@@ -1,0 +1,282 @@
+#scene {
+  isolation: isolate;
+  background: #1d2133;
+  z-index: 0;
+}
+#scene .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.64) brightness(1.5)
+    contrast(0.84) sepia(0.22) hue-rotate(175deg);
+}
+.leaflet-container {
+  font-family: Arial, sans-serif;
+}
+.leaflet-container svg {
+  width: initial;
+  height: initial;
+}
+.leaflet-overlay-pane > svg {
+  width: revert;
+  height: revert;
+}
+.leaflet-marker-icon svg {
+  width: 23px;
+  height: 23px;
+}
+.leaflet-container .leaflet-control-attribution {
+  background: #151621e3;
+  color: #eee;
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.leaflet-container a {
+  color: #fff;
+}
+.leaflet-container a:hover {
+  transform: none;
+}
+.leaflet-marker-icon {
+  background: none;
+  border: 0;
+}
+.marker {
+  color: #21192b;
+  border: 3px solid #181325;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #fff9ed;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 7px #0008;
+}
+.marker.start {
+  background: #ff5799;
+  border-color: #fff;
+  box-shadow: 0 0 0 9px #ff579933;
+}
+.marker.focus {
+  background: #ffdb53;
+  box-shadow:
+    0 0 0 7px #ffda563b,
+    0 0 23px #ffda5699;
+  scale: 1.18;
+}
+.leaflet-tooltip.poi {
+  background: #161422;
+  color: #fff;
+  padding: 6px 10px;
+  border: 0;
+  box-shadow: 0 3px 10px #0004;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: normal;
+  width: max-content;
+  max-width: 174px;
+  text-align: center;
+}
+.leaflet-tooltip.poi:before {
+  display: none;
+}
+.leaflet-tooltip.gold {
+  color: #ffdf72;
+}
+.track {
+  filter: drop-shadow(0 0 5px #ffb400bb);
+}
+.city {
+  display: flex;
+  gap: 3px;
+  padding: 5px;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  top: 20px;
+}
+.city button {
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #eee;
+}
+.city button.on {
+  background: var(--gold);
+  color: #181525;
+}
+.city .gps {
+  color: #ff83ae;
+}
+.city svg {
+  width: 18px;
+}
+.controls {
+  bottom: 42px;
+}
+.note {
+  bottom: 36px;
+  background: #141522e8;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  max-width: 300px;
+  text-align: left;
+}
+.note b {
+  color: var(--gold);
+}
+.place {
+  margin: 9px 0 13px;
+}
+.place span {
+  overflow-wrap: anywhere;
+}
+.link {
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+.leaflet-control-attribution a {
+  display: inline;
+}
+.inside > p {
+  margin: 9px 0 12px;
+}
+.option.chosen {
+  background: #fff2bf;
+  border-color: #f2b644;
+}
+.compact #art {
+  height: 96px;
+}
+.routeTools {
+  display: flex;
+  gap: 8px;
+  justify-content: space-around;
+}
+.routeTools button {
+  font-size: 14px;
+  padding: 9px;
+}
+.note:empty {
+  display: none;
+}
+#toast {
+  z-index: 1001;
+}
+.leaflet-container .leaflet-interactive {
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  main {
+    min-height: 740px;
+  }
+  #scene {
+    bottom: var(--below, 400px);
+  }
+  .city {
+    top: 8px;
+    left: 8px;
+    right: auto;
+    padding: 3px;
+    gap: 1px;
+  }
+  .city button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .city svg {
+    display: block;
+  }
+  .note {
+    font-size: 12px;
+    top: 56px;
+    bottom: auto;
+    left: 10px;
+    right: auto;
+    padding: 7px 9px;
+    max-width: 77%;
+  }
+  .controls {
+    top: 8px;
+    bottom: auto;
+    right: 8px;
+  }
+  .online {
+    top: 98px;
+    z-index: 2;
+  }
+  .leaflet-tooltip.poi {
+    font-size: 12px;
+    max-width: 130px;
+  }
+  .inside .loot {
+    margin-bottom: 8px;
+  }
+  .inside .place {
+    margin: 4px 0 9px;
+  }
+  .inside .secondary {
+    padding: 6px 0;
+  }
+  .inside > p {
+    margin: 6px 0 8px;
+  }
+  article {
+    max-height: 58%;
+    bottom: 7px;
+  }
+  .compact #art,
+  #art {
+    height: 75px;
+  }
+  #scene .leaflet-control-attribution {
+    font-size: 11px;
+  }
+  .leaflet-marker-icon .marker {
+    scale: 0.88;
+  }
+  .leaflet-marker-icon .focus {
+    scale: 1.03;
+  }
+}
+@media (max-height: 760px) {
+  #art,
+  .compact #art {
+    height: 64px;
+  }
+  .inside {
+    padding: 12px 15px;
+  }
+}
+@media (max-width: 720px) and (max-height: 800px) {
+  main {
+    min-height: 650px;
+  }
+  article {
+    max-height: 60%;
+  }
+  #art,
+  .compact #art {
+    height: 48px;
+  }
+  .inside .action {
+    min-height: 40px;
+  }
+  .tag {
+    top: 6px;
+  }
+  .inside .place {
+    margin: 3px 0 6px;
+  }
+  .inside .loot {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+  }
+  .inside > p {
+    margin: 4px 0;
+  }
+  .inside .secondary {
+    padding: 3px 0;
+  }
+  .inside {
+    padding: 10px 14px;
+  }
+}

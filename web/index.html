@@ -1,0 +1,164 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dúo Quest · Juárez y El Paso</title>
+<link rel=manifest href=/manifest.webmanifest><link rel=apple-touch-icon href=/192.png><meta name=theme-color content="#11111c"><meta name=apple-mobile-web-app-capable content=yes><style>/*leaflet*/
+
+*{box-sizing:border-box}body{margin:0;background:#191925;color:white;font:16px Arial,sans-serif;--pink:#ff5998;--gold:#ffda56;--ink:#161522}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer;font-weight:750;border:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;padding:0}button:hover,a:hover{filter:brightness(1.12);transform:translateY(-1px)}svg{width:22px;height:22px;flex:none}header,nav,.row,.brand,.stat{display:flex;align-items:center;gap:14px}header{height:80px;padding:0 3.2vw;justify-content:space-between;background:#11111c;border-bottom:1px solid #444456;position:relative;z-index:3}.brand,h1,h2{font:bold italic 30px Arial;letter-spacing:-1.6px;-webkit-text-stroke:1px;text-transform:uppercase;margin:0}.brand{gap:10px}.brand svg{width:39px;height:36px}.pink{color:var(--pink)}nav{gap:32px;height:100%}nav button{height:100%;color:#b7b7c9;font-size:15px}nav button:first-child{color:var(--pink);box-shadow:inset 0 -3px}small,.tag,.city,.level{font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}.level{color:var(--gold)}progress{display:block;width:126px;height:7px;border:none;margin-top:6px;accent-color:var(--gold)}progress::-webkit-progress-bar{background:#3a3849;border-radius:6px}progress::-webkit-progress-value{background:var(--gold);border-radius:6px}.stat{gap:10px}.stat small{letter-spacing:0;color:#dbd9e5;font-size:12px}.new,.action{background:var(--pink);color:var(--ink);padding:13px 19px;border-radius:11px;font-size:15px;font-weight:900}.new{margin-left:14px}
+main{position:relative;height:calc(100dvh - 80px);min-height:665px;overflow:hidden}#scene{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}#world{position:absolute;width:1600px;height:1000px;transform-origin:0 0}#map{position:absolute;inset:0;width:100%;height:100%}.pin,.me{position:absolute;transform:translate(-50%,-50%)!important;border:4px solid var(--ink);background:#fffaf0;color:var(--ink);border-radius:50%;width:55px;height:55px;box-shadow:0 3px 0 #0007}.pin svg{width:29px;height:29px}.pin.selected,.pin:hover{background:var(--gold);box-shadow:0 0 0 6px #ffd85242,0 0 0 16px #ffd8521a;width:64px;height:64px}.pin span{position:absolute;bottom:calc(100% + 12px);background:#14131f;padding:8px 13px;white-space:nowrap;border-radius:8px;color:white;font-size:17px}.selected span{color:var(--gold)}.me{display:grid;place-items:center;background:#ff5799;box-shadow:0 0 0 10px #ff579941,0 0 0 22px #ff57991c;width:45px;height:45px;border:3px solid white}
+article,dialog{background:#fffaf1;color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 #0c0a18aa,0 15px 45px #0005;overflow:hidden;width:min(388px,90vw);padding:0}article{position:absolute;left:3.2vw;top:49%;transform:translateY(-50%)}#art{display:block;width:100%;height:161px;image-rendering:pixelated;border-bottom:3px solid var(--ink)}.tag{position:absolute;top:15px;left:16px;background:var(--ink);color:white;border-radius:7px;padding:8px 11px;display:flex;align-items:center;gap:7px}.tag:before{content:'';background:var(--pink);width:8px;height:8px;border-radius:50%}.inside{padding:23px}h1{font-size:32px;line-height:1.04;overflow-wrap:anywhere}p{line-height:1.45;margin:12px 0 18px;color:#504b56;overflow-wrap:anywhere}.loot{display:flex;gap:9px;padding-bottom:19px;border-bottom:2px dashed #d8d0c8;margin-bottom:18px}.loot b{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#ffea9b;border-radius:7px;font-size:14px}.loot b+b{background:#ffd6e4}.loot svg{width:18px;height:18px}.place{display:flex;width:100%;justify-content:space-between;text-align:left;margin:10px 0 19px}.place span{flex:1}.place em{display:block;font-size:14px;font-weight:400;font-style:normal;color:#5d5761;margin-top:5px}.place>svg:first-child{background:#ece6dc;border-radius:10px;width:42px;height:42px;padding:9px}.action{width:100%;border:2px solid var(--ink);box-shadow:0 3px var(--ink);font-size:17px;min-height:52px}.city,.controls{position:absolute;right:3vw;display:flex;gap:9px}.city{top:25px;align-items:center;background:#161522e8;border:1px solid #545363;padding:11px 15px;border-radius:12px}.controls{bottom:35px;flex-direction:column}.controls button,.close{width:44px;height:44px;border-radius:12px;background:#171624;border:1px solid #585965;font-size:24px;color:white}.note{position:absolute;bottom:14px;right:calc(3vw + 60px);color:#dbdbe2;font-size:12px;text-shadow:1px 1px 3px black}
+dialog{margin:auto;width:min(440px,94vw);padding:26px}dialog::backdrop{background:#080714ab;backdrop-filter:blur(5px)}.close{float:right;width:32px;height:32px}.option,label{display:block;margin-top:18px;text-align:left;width:100%}.option,input,select{background:#f1ebe2;border-radius:10px;padding:14px;border:1px solid #cdc6bc;width:100%}input,select{margin:7px 0 0;background:white}dialog .action{margin-top:20px}.option small{display:block;margin-top:6px;color:#605967;text-transform:none;letter-spacing:0}.link{width:100%;padding:0 0 15px;text-decoration:underline}.mobile{display:none}
+@media(max-width:1000px){nav button{font-size:0;gap:0}nav{gap:18px}.brand{font-size:24px}.new{font-size:0;gap:0;padding:11px;margin:0}article{width:345px}}
+@media(max-width:720px){header{height:64px}.brand{font-size:18px;gap:5px;letter-spacing:-1px}.brand svg{width:26px}.stat{gap:6px}progress{width:72px}.stat small,nav button:first-child,.city svg{display:none}nav{margin-left:auto;margin-right:12px;gap:12px}main{height:calc(100dvh - 64px);min-height:680px}.city{padding:6px 9px;font-size:11px;top:9px;left:12px;right:auto}.controls{bottom:auto;top:10px;gap:5px}.controls button{width:34px;height:34px}.note{right:10px;bottom:auto;top:130px;font-size:10px}article{left:3%;width:94%;bottom:12px;top:auto;transform:none;border-radius:17px}#art{height:84px;object-fit:cover;object-position:center 55%}.inside{padding:15px}h1{font-size:25px}p{margin:7px 0 10px;font-size:15px}.loot{margin-bottom:9px;padding-bottom:9px}.place{margin:6px 0 11px}.tag{font-size:11px;top:9px;left:10px}.action{min-height:44px;padding:9px}.new{padding:7px}.level{font-size:12px}.place em{font-size:13px}}
+
+.brand{cursor:pointer}dialog{max-height:90dvh;overflow:auto}dialog h2{font-size:26px;max-width:90%}.option{overflow-wrap:anywhere}.tiny{font-size:14px;color:#585363;line-height:1.4;margin:12px 0}.secondary{width:100%;padding:12px 0;text-decoration:underline}.action+button{margin-top:8px}.action:disabled{opacity:.65;cursor:default}.person{background:#ffdeec;border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:7px;margin-bottom:12px;font-weight:bold;overflow-wrap:anywhere}
+#toast{position:fixed;z-index:10;bottom:15px;left:50%;transform:translateX(-50%);padding:13px 19px;background:#171624;border:2px solid var(--pink);border-radius:16px;max-width:90%;width:max-content}#err{color:#aa1544;font-weight:bold}.code{letter-spacing:1px;font:bold 18px monospace;text-align:center}.new{white-space:nowrap}#statusLabel{max-width:90%;overflow-wrap:anywhere}.loot{margin-bottom:12px;padding-bottom:12px}article{max-height:97%;overflow:auto}.compact #art{height:100px;object-fit:cover}.city{font-size:12px}.online{position:absolute;right:3vw;top:80px;background:#14131f;padding:8px 12px;border-radius:8px;font-size:13px;color:#ffd367}.online:empty{display:none}#art{object-fit:cover}h1{font-size:28px}.inside{padding:19px}
+@media(max-width:1120px){nav button{font-size:0;gap:0}nav{gap:17px}}
+@media(max-width:720px){.online{top:49px;right:auto;left:12px}.inside{padding:13px}h1{font-size:23px}.compact #art{height:70px}article{max-height:72%}.place{margin-bottom:10px}.brand{font-size:17px}nav{gap:9px;margin-right:5px}header{gap:6px}nav svg{width:20px}.level{font-size:12px}progress{width:55px}.new svg{width:18px}.tag{font-size:11px}.person{font-size:14px}.loot b{font-size:13px}.note{top:144px}#art{object-position:center 50%}}
+@media(max-width:370px){.brand svg{display:none}.brand{font-size:15px}nav{gap:6px}nav button:nth-child(3){display:none}}
+/*skin*/
+.soloLink{font-size:14px;padding:10px 12px;color:#ffdc67;background:#342c21;border:1px solid #826738;border-radius:10px}
+nav{gap:clamp(12px,1.45vw,28px)}
+nav button:first-of-type{color:var(--pink)}
+@media(max-width:1220px){nav button{font-size:0;gap:0}}
+@media(max-width:720px){nav button:first-of-type,nav button[aria-label=Progreso]{display:none}.soloLink{font-size:12px;padding:8px 6px}nav{gap:7px;margin:0}.brand svg{display:none}.brand{font-size:16px}header{gap:3px}.stat{gap:4px}progress{width:40px}}
+@media(max-width:360px){.brand{font-size:13px}.soloLink{font-size:11px}nav{gap:4px}.stat{gap:2px}}
+</style>
+<header><div class=brand><i data-i="heart"></i><span>Dúo<span class=pink>Quest</span></span></div><nav><a class=soloLink href="/individual">Individual</a><button onclick="centerMap()" aria-label="Mapa"><i data-i="map"></i>Mapa</button><button onclick="missions()" aria-label="Misiones"><i data-i="list"></i>Misiones</button><button onclick="historyView()" aria-label="Progreso"><i data-i="cup"></i>Progreso</button><button onclick="account()" aria-label="Pareja"><i data-i="heart"></i>Pareja</button></nav><div class=stat><button id=bar onclick="historyView()"></button><button class=new onclick="createQuest()" aria-label="Crear misión"><i data-i="plus"></i>Crear misión</button></div></header>
+<main><div id=scene aria-label="Mapa de Ciudad Juárez y El Paso"></div>
+<div class=city><button id=jrz onclick="switchCity(0)">Juárez</button><button id=elp onclick="switchCity(1)">El Paso</button><button class=gps onclick="originMenu()"><i data-i=target></i><span id=gps>Usar GPS</span></button></div><div class=controls><button onclick="geo.zoomIn()" aria-label="Acercar">+</button><button onclick="geo.zoomOut()" aria-label="Alejar">−</button><button onclick="centerMap()" aria-label="Centrar"><i data-i=target></i></button></div><button class=note onclick="originMenu()" id=routeInfo></button>
+<div id=sync class=online></div><article><canvas width=200 height=84 id=art></canvas><div class=tag id=statusLabel></div><div class=inside id=panel></div></article></main><div role=status hidden id=toast></div><dialog id=modal></dialog>
+<script>
+const $=id=>document.getElementById(id),paths={heart:'M2 5h3V3h5v2h4V3h5v2h3v8h-3v3h-3v3h-3v2h-2v-2H8v-3H5v-3H2z',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16',list:'M5 5h14v16H5z M9 3h6v4H9z M9 12h6m-6 4h4',cup:'M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v6m-5 0h10',plus:'M12 4v16M4 12h16',pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5',coffee:'M3 9h14v6q0 6-7 6t-7-6zM17 10h2a3 3 0 1 1-2 6M6 3v2m5-3v3m4-2v2',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',next:'M9 6l6 6-6 6',go:'M6 3l14 9-14 9z',player:'M12 2L3 21l9-4 9 4z'}
+function icon(n){return '<svg viewBox="0 0 24 24" fill="'+(n=='heart'?'#ff508d':['go','player','star'].includes(n)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(n=='heart'?0:2)+'" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let seed=174,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+function drawArt(){
+let c=$('art').getContext('2d'),r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)},dark='#211632'
+;['#965cca','#ce65b1','#f67296','#ff9477','#ffbb71','#ffdc91'].forEach((v,i)=>r(0,i*10,200,35,v))
+for(let i=-22;i<=22;i++){let a=Math.floor(Math.sqrt(484-i*i));if(i<5||i%4)r(97-a,39+i,2*a,1,'#fff2a0')}
+for(let i=0;i<36;i++)r(rand()*200,rand()*40,rand()*18+3,1,'#ffc99a88')
+for(let j=0;j<3;j++)for(let x=0;x<200;x+=2){let h=48+j*10+Math.sin(x/13+j)*6+Math.sin(x/5)*3+rand()*3;r(x,h,2,50,['#ae527e','#653e78','#3e2a59'][j])}
+for(let x=0;x<200;x+=6){let y=58+rand()*20;r(x,y,6,30,dark);for(let i=0;i<4;i++)r(x+2,y+3+i*4,2,1,'#ffad73')}
+function palm(x,y,s){for(let i=0;i<60;i++)r(x-i*i/440,y+i,3*s,1,dark);for(let j=-3;j<=3;j++)for(let i=0;i<22*s;i++){let X=x+i*j/3,Y=y-i*(1.4-Math.abs(j)*.32)+i*i/(22*s);r(X,Y,3,3+((i%4)*1.3),dark)}}
+palm(27,44,1);palm(10,55,.65);palm(181,27,1.25);palm(195,49,.8)
+for(let i=0;i<24;i++){r(142+i*.4,28-i,6,1,dark);r(144+i*.4,28-i,2,1,'#fc598e')}
+for(let i=0;i<48;i++){let a=Math.floor(i/7);r(111+a,29+i,44-a*2,1,dark);if(i<45){r(114+a,29+i,38-a*2,1,'#fff0bd');r(117+a,29+i,32-a*2,1,i<7?'#ffca85':i<35?'#c86c42':'#995039');r(141-a,29+i,6,1,'#803f36')}}
+r(108,23,50,9,dark);r(112,20,42,5,dark);r(111,26,44,3,'#fff8da');r(115,23,36,3,'#ffcf9b')
+;['01100110','11111111','11111111','01111110','00111100','00011000'].forEach((line,y)=>[...line].forEach((v,x)=>{if(v=='1')r(121+3*x,43+3*y,3,3,'#ffacc4')}))
+for(let [x,y] of [[99,25],[163,42],[83,40],[174,10]]){r(x,y,1,7,'white');r(x-2,y+3,5,1,'white')}
+}
+drawArt()
+/*library*/
+/*geo*/
+function show(title,body){$('modal').innerHTML='<button class=close onclick="$(\'modal\').close()" aria-label="Cerrar">×</button><h2>'+title+'</h2><div id=err role=alert></div>'+body;if(!$('modal').open)$('modal').showModal()}
+let key=localStorage.duoKey||'',state,focused='',dest=0,timer,busy=false,invite='',seen=0
+let sample={id:'demo',type:'Café',msg:'¿Me traes un latte frío con vainilla? 💗',from:1,stage:0,dest:0}
+const current=()=>state?state.tasks.find(t=>t.id===focused&&t.stage<3):sample
+const titles={'Café':'Operación cafecito',Cine:'Noche de cine',Flores:'Sorpresa floral',Helado:'Algo dulce',Personalizada:'Misión especial'}
+const stage=t=>['Pendiente','En curso','Por confirmar','Completada'][t.stage]
+const button=(label,action,cls='action')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'
+function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4200)}
+function fail(e){if($('modal').open&&$('err'))$('err').textContent=e.message;else toast(e.message)}
+async function call(action,fields={},token=key){
+ let res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Duo-Key':token},body:JSON.stringify({action,...fields}),signal:AbortSignal.timeout(12000)})
+ let data=await res.json().catch(()=>({error:'No hay conexión con el servidor.'}))
+ if(!res.ok||data.error)throw Object.assign(Error(data.error||'Vuelve a intentarlo.'),{status:res.status})
+ return data
+}
+function update(data){
+ if(state&&data.rev<=state.rev)return
+ const prev=state,old=current();state=data
+ let open=data.tasks.filter(t=>t.stage<3)
+ if(!current()||open[0]?.id!==prev?.tasks.find(t=>t.stage<3)?.id){focused=open[0]?.id||'';dest=current()?.dest||0}
+ if(prev&&state.names.length>prev.names.length){invite='';$('modal').close();toast('¡Ya están vinculados!')}
+ else if(prev&&state.count>prev.count){$('modal').close();show('¡Misión cumplida!','<p>Ganaron 50 XP y un corazón. '+(data.count%4===0?'¡Subieron de nivel!':'Ya llevan '+data.count+' misiones juntos.')+'</p>'+button('Ver progreso','historyView()'))}
+ else if(prev&&old?.id!==focused&&focused)toast('Nueva misión en el mapa')
+ render()
+}
+async function refresh(){
+ if(!key||busy)return
+ let token=key
+ try{let data=await call('sync');if(token===key){$('sync').textContent='';update(data)}}
+ catch(e){if(e.status===401&&key===token&&!state){key='';$('sync').textContent='';return toast('Vuelve a entrar con tu clave personal.')} $('sync').textContent='Sin sincronizar · Reintentar';$('sync').onclick=refresh;if(!state)fail(e)}
+}
+async function mutate(action,fields={}){
+ if(busy)return
+ busy=true
+ try{
+ const result=await call(action,fields)
+ $('modal').close()
+ if(result.key){key=localStorage.duoKey=result.key;invite=result.code||'';state=null;update(await call('sync'));account()}
+ else if(action==='invite'){invite=result.code;account()}
+ else{update(result);if(action==='send')toast(state.names.length===2?'Misión enviada':'Misión guardada para tu pareja')}
+ }catch(e){fail(e)}finally{busy=false}
+}
+function render(){
+ let n=state?.count||0,a=current()
+ $('bar').innerHTML='<div class=level>Niv. '+(1+Math.floor(n/4))+' <small>'+n%4*50+' / 200 XP</small><progress max=200 value="'+n%4*50+'"></progress></div>'
+ document.querySelector('article').classList.toggle('compact',!!state)
+ $('art').style.filter=a&&a.type!=='Café'?'hue-rotate(52deg)':'none'
+ prepare(a)
+ $('statusLabel').textContent=!state?'Misión de ejemplo':!a?'Dúo Quest':(a.from===state.me?'Para '+(state.names[1-state.me]||'tu pareja'):'De '+state.names[a.from])+' · '+stage(a)
+ if(!a){
+ let paired=state.names.length===2
+ $('panel').innerHTML='<h1>'+esc(paired?state.names.join(' + '):'¡Hola, '+state.names[0]+'!')+'</h1><p>'+(paired?'¿Qué se les antoja hoy? Escribe un mensaje para darle una misión a tu pareja.':'Vincula a tu pareja con un código privado. También puedes dejarle lista su primera misión.')+'</p>'+button('Crear misión','createQuest()')+(!paired?button('Vincular pareja','account()','secondary'):'')
+ drawMap();return}
+ let mine=state&&a.from===state.me
+ let place=placeCard(a)
+ let maps='<a class=link href="'+esc(mapsURL(a))+'" target=_blank rel=noopener>Cómo llegar en Google Maps</a>'
+ let actions=!state?button('Crear mi dúo','start()')+button('Tengo un código o una clave','join()','secondary'):
+ mine?(a.stage===0?'<p class=tiny>Tu pareja elegirá el destino al aceptar.</p>'+button('Retirar misión','step(0)','secondary'):a.stage===1?'<p class=tiny>Tu pareja ya aceptó la misión.</p>':button('Confirmar entrega · +50 XP','step(3)')):
+ a.stage===0?button('Aceptar misión','step(1)'):a.stage===1?button('Marcar como entregada','step(2)'):'<p class=tiny>Tu pareja debe confirmar la entrega para sumar XP.</p>'
+ $('panel').innerHTML='<h1>'+titles[a.type]+'</h1><p>“'+esc(a.msg)+'”</p><div class=loot><b>'+icon('star')+' +50 XP</b><b>'+icon('heart')+' +1 corazón</b></div>'+(!mine||a.stage>0?'<small>'+(chosen?'Destino · '+cities[chosen[0]]:'Destino')+'</small>'+place+(state&&a.stage===1?maps:''):'')+actions
+ drawMap()
+}
+function step(i){let id=focused,action=['cancel','accept','deliver','confirm'][i]
+ if(i===1&&dest===-1){show('Confirmar destino','<p>Tu pareja verá el punto de destino marcado en el mapa. Tu punto de partida se mantiene privado.</p><button class=action id=yes>Aceptar y compartir destino</button>');let point=coords(chosen);$('yes').onclick=()=>mutate(action,{id,dest:-1,point});return}
+ if(i===0||i===2){show(i?'¿Ya entregaste?':'¿Retirar misión?','<p>'+esc(current().msg)+'</p><button class=action id=yes>Confirmar</button>');$('yes').onclick=()=>mutate(action,{id});return}
+ mutate(action,{id,dest,point:dest===-1?coords(chosen):undefined})
+}
+function missions(){
+ if(!state)return start()
+ let list=state.tasks.filter(t=>t.stage<3)
+ show('Misiones',list.map(t=>button(esc(t.msg)+'<small>'+esc(t.from===state.me?'Enviada':'Recibida')+' · '+stage(t)+'</small>',"selectTask('"+t.id+"')",'option')).join('')+(!list.length?'<p>Están al día.</p>':'')+button('Crear misión','createQuest()'))
+}
+function selectTask(id){focused=id;dest=current()?.dest||0;$('modal').close();render()}
+function createQuest(){
+ if(!state)return start()
+ show('Crear misión','<form id=form><label>¿Qué quieres pedirle a tu pareja?<input name=msg required maxlength=150 placeholder="¿Me traes un café frío?"></label><label>Tipo de misión<select name=kind>'+Object.keys(titles).map(t=>'<option>'+t+'</option>').join('')+'</select></label><label id=extra style="display:none">Lugar o búsqueda<input name=place maxlength=64 placeholder="Ej. Librerías"></label><button class=action>Enviar misión</button></form>')
+ let f=$('form'),t=f.elements.kind;t.onchange=()=>{$('extra').style.display=t.value==='Personalizada'?'block':'none';f.place.required=t.value==='Personalizada'}
+ f.msg.oninput=()=>{let v=f.msg.value.toLowerCase();if(/café|cafe|latte/.test(v))t.value='Café';else if(/helado/.test(v))t.value='Helado';else if(/cine|peli/.test(v))t.value='Cine';else if(/flores/.test(v))t.value='Flores';t.onchange()}
+ f.onsubmit=e=>{e.preventDefault();mutate('send',{type:t.value,msg:f.msg.value,place:t.value==='Personalizada'?f.place.value:''})}
+}
+function historyView(){
+ if(!state)return start()
+ let n=state.count
+ show('Progreso','<p>Nivel '+(1+Math.floor(n/4))+' · '+n*50+' XP · '+n+' ♥</p><p>Faltan '+(4-n%4)+' misiones para subir de nivel.</p><small>Últimas entregas</small>'+state.tasks.filter(t=>t.stage===3).sort((a,b)=>b.date-a.date).map(t=>'<div class=option>'+esc(t.msg)+'<small>'+esc(state.names[1-t.from])+' · '+new Date(t.date).toLocaleDateString('es-MX')+' · +50 XP</small></div>').join('')+button('Mi pareja','account()','secondary'))
+}
+const nameField='<label>Tu nombre o apodo<input name=alias autocomplete=nickname required maxlength=24></label>'
+function start(){
+ if(key)return account()
+ show('Crear mi dúo','<form id=form>'+nameField+'<p class=tiny>Te daremos un código para invitar a tu pareja. Conserva tu clave personal para volver a entrar.</p><button class=action>Crear perfil</button></form>'+button('Ya tengo código o clave','join()','secondary'))
+ $('form').onsubmit=e=>{e.preventDefault();mutate('start',{name:e.target.alias.value})}
+}
+function join(){
+ if(key)return account()
+ show('Unirme al dúo','<form id=form>'+nameField+'<label>Código de tu pareja<input name=code required maxlength=32 placeholder="0000-0000-0000-0000"></label><button class=action>Vincular perfil</button></form>'+button('Entrar con mi clave personal','recover()','secondary'))
+ $('form').onsubmit=e=>{e.preventDefault();mutate('join',{name:e.target.alias.value,code:e.target.code.value})}
+}
+function recover(){
+ show('Recuperar perfil','<form id=form><label>Clave personal de 48 caracteres<input type=password name=token required autocomplete=current-password></label><button class=action>Entrar</button></form>')
+ $('form').onsubmit=async e=>{e.preventDefault();let k=e.target.token.value.trim();try{let data=await call('sync',{},k);key=localStorage.duoKey=k;$('modal').close();state=null;update(data)}catch(e){fail(e)}}
+}
+async function copy(id){let input=$(id);input.select();try{await navigator.clipboard.writeText(input.value);$('err').textContent='Copiado'}catch{$('err').textContent='Mantén presionado el texto para copiarlo.'}}
+function account(){
+ if(!key)return start()
+ let paired=state?.names.length===2
+ show('Mi pareja','<p class=person>'+icon('heart')+esc(state?.names.join(' + ')||'Mi perfil')+'</p>'+(!paired&&state?(invite?'<p>Tu pareja debe abrir este mismo sitio y tocar «Tengo un código o una clave».</p><input readonly class=code id=code value="'+invite.match(/.{4}/g).join('-')+'">'+button('Copiar código',"copy('code')")+'<p class=tiny>Un uso · vence 15 minutos después de crearlo.</p>':'')+button('Generar otro código',"mutate('invite')",'secondary'):'')+'<p class=tiny>Guarda tu clave personal antes de cambiar de navegador o instalar la app. Quien tenga la clave puede entrar como tú.</p>'+button('Ver mi clave personal','secret()','secondary')+button('Instalar en mi celular','installInfo()','secondary')+button('Cerrar sesión','logout()','secondary'))
+}
+function secret(){show('Clave personal','<p>Guárdala en tu gestor de contraseñas. No la compartas con tu pareja.</p><input readonly id=secretKey value="'+key+'">'+button('Copiar mi clave',"copy('secretKey')")+button('Volver','account()','secondary'))}
+function logout(){show('Cerrar sesión','<p>Necesitarás tu clave personal para volver a entrar.</p>'+button('Guardar mi clave','secret()')+button('Ya la guardé, salir','exitProfile()','secondary'))}
+function exitProfile(){localStorage.removeItem('duoKey');location.reload()}
+function installInfo(){show('Instalar','<p><b>iPhone</b> · Abre el sitio en Safari, pulsa Compartir y elige Agregar a inicio.</p><p><b>Android</b> · Abre el menú de Chrome y elige Instalar app o Agregar a pantalla principal.</p><p class=tiny>Si se abre un perfil nuevo, entra con tu clave personal. La sincronización requiere internet y la app abierta.</p>'+button('Volver','account()'))}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
+render();refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+</script></html>

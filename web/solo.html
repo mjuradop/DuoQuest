@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=theme-color content="#11111c"><link rel=manifest href="/manifest.webmanifest"><link rel=apple-touch-icon href=/192.png><title>Mis misiones · DúoQuest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141421;color:#fffcf4;font:16px Arial,sans-serif;--pink:#ff609b;--gold:#ffdc61;--dim:#bbbacc;--ink:#151424}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:bold;text-decoration:none;border:0;background:none;transition:filter .15s}button:hover,a:hover{filter:brightness(1.18)}button:disabled{opacity:.6;cursor:wait}header,.row,.modes,.tools,.tabs,.task,.brand,.meta{display:flex;align-items:center;gap:12px}header{height:76px;background:#10101b;justify-content:space-between;border-bottom:1px solid #363547;padding:0 5vw}.brand,h1,h2{font:bold italic 28px Arial;text-transform:uppercase;letter-spacing:-1.5px;-webkit-text-stroke:1px;margin:0}.brand strong{color:var(--pink)}.brand svg{width:34px;fill:var(--pink)}.modes{border-radius:12px;background:#242335;gap:0;padding:4px;font-size:14px}.modes>*{padding:10px 16px}.modes b{color:var(--ink);background:var(--gold);border-radius:9px}.profile{font-size:14px}.profile svg{width:22px;stroke:var(--pink);fill:none;stroke-width:2}
+main{width:min(960px,92%);margin:32px auto 90px}.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #48405a;padding:34px;background:#211b37}.hero canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}.hero:after{content:"";background:linear-gradient(90deg,#17132c 0%,#1c142ecc 29%,transparent 70%)}small,.xp,#when{font:700 13px monospace;text-transform:uppercase;letter-spacing:1px}#when{color:#ffabc9}h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:8px 0 24px;letter-spacing:-2px}.xp{display:flex;align-items:center;gap:13px}.xp b{color:var(--gold)}progress{width:155px;height:10px;border:0;border-radius:10px;overflow:hidden;background:#46405a;accent-color:var(--gold)}progress::-webkit-progress-bar{background:#46405a}progress::-webkit-progress-value{background:var(--gold)}
+#quick{display:flex;background:#fffaf1;color:#1b1929;gap:10px;border-radius:16px;margin:24px 0 8px;padding:9px 10px 9px 18px;box-shadow:0 4px #080815}input{padding:12px;border:1px solid #c9c4cb;border-radius:9px;width:100%;min-width:0;background:white;color:#191a26}#quick input{border:none;background:none;flex:1;padding:10px 2px}#quick input::placeholder{color:#70697a}.action{background:var(--pink);color:#1a1222;min-height:44px;border-radius:10px;font-weight:800;padding:10px 18px}.tools{justify-content:space-between;margin:28px 0 14px}.tabs{gap:18px}.tabs button{padding:10px 1px;color:var(--dim);border-bottom:3px solid transparent;font-size:15px}.tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}.tabs span{font:700 13px monospace}.tools>button{font-size:14px;color:var(--dim)}.task{padding:15px 19px;border:1px solid #39384d;border-radius:15px;background:#222232;margin-bottom:10px;gap:16px}.check{height:29px;width:29px;flex:none;border:2px solid #86829e;border-radius:9px}.check:hover{border-color:var(--gold)}.done .check{background:var(--gold);border-color:var(--gold);color:#1b1626}.done .edit{text-decoration:line-through;color:var(--dim)}.edit{font-size:18px;text-align:left;justify-content:start;padding:4px 0;line-height:1.25;overflow-wrap:anywhere;max-width:100%}.body{flex:1;min-width:0}.meta{color:var(--dim);font-size:14px;flex-wrap:wrap;gap:5px 13px;margin-top:4px;overflow-wrap:anywhere}.meta a{color:#a4d8ff;max-width:100%;display:inline}.reward{color:var(--gold);font:bold 14px monospace;white-space:nowrap}.danger,.late{color:#ff93b8}.empty{padding:33px 18px;text-align:center;border:1px dashed #46445a;border-radius:17px;background:#1b1b2b}.empty p,footer{color:var(--dim);line-height:1.5}.empty h2{font-size:24px}.star{color:var(--gold);font-size:34px;margin-bottom:12px}.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.chips button,.details{font-size:14px;color:#ffe6ef;padding:10px 14px;border-radius:20px;background:#393045}.details{color:#494454;background:#eee9e1}footer{text-align:center;margin-top:24px;font-size:14px}footer button{color:#ff99bf;text-decoration:underline}
+dialog{border:2px solid #504e63;background:#242336;color:#fffaf1;border-radius:20px;width:min(94vw,435px);padding:24px;max-height:92dvh}dialog::backdrop{background:#080810bc;backdrop-filter:blur(4px)}dialog p{line-height:1.5;color:#d2cfdf}dialog label{display:block;margin:16px 0;font-weight:bold}dialog input{margin-top:7px;font-weight:400}dialog .action{width:100%;margin-top:10px}.close{float:right;font-size:24px}.tick{display:flex;align-items:center;gap:10px}.tick input{accent-color:var(--pink);width:20px;height:20px;margin:0}.plain{width:100%;padding:14px 0}.msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#ffe07a;color:#191622;padding:13px 22px;font-weight:700;border-radius:12px;max-width:90%;width:max-content;box-shadow:0 4px 16px #0006}.msg button{text-decoration:underline;margin-left:8px}#error{color:#ffa8c6;margin:10px 0}#count{font-size:14px;color:var(--dim)}[hidden]{display:none!important}
+@media(max-width:680px){header{height:64px;padding:0 3%;gap:4px}.brand{font-size:18px;gap:5px}.brand svg{width:24px}.modes>*{padding:9px 10px}.modes{font-size:13px}.profile{font-size:0;gap:0;padding:5px}main{margin-top:18px}.hero{padding:22px 16px}.hero canvas{width:136%;left:-26%}.hero:after{background:linear-gradient(90deg,#17132ceb 0%,#21172f80 60%,transparent)}#when,.xp{font-size:11px;letter-spacing:.4px}.xp{gap:8px}progress{width:88px}h1{font-size:30px;margin-bottom:28px}#quick{flex-wrap:wrap;margin-top:16px;padding:10px;gap:7px}#quick input{flex-basis:100%;padding:7px}#quick button{flex:1;min-height:40px;border-radius:9px}.tools{margin-top:19px}.tabs{gap:12px}.tabs button{font-size:14px;gap:4px}.task{padding:12px;gap:11px}.edit{font-size:16px}.reward{font-size:12px}.meta{font-size:13px}.tools #count{display:none}.empty{padding:20px 12px}.empty h2{font-size:21px}.action{padding:10px}.chips button{padding:10px}.check{height:27px;width:27px}}
+@media(max-width:365px){.brand svg{display:none}.tabs{gap:8px}.tabs button{font-size:13px}}
+/*character*//*storeSkin*/</style>
+<header><div class=brand><svg viewBox="0 0 24 24"><path d="M2 5h3V3h5v2h4V3h5v2h3v8h-3v3h-3v3h-3v2h-2v-2H8v-3H5v-3H2z"/></svg><span>Dúo<strong>Quest</strong></span></div><div class=modes><b>Individual</b><a href="/">En pareja</a></div><button class=profile onclick="profile()" aria-label="Mi lista privada"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 6 0 0 1 16 0v3Z"/></svg>Mi lista privada</button></header>
+<main><section class=hero><canvas id=sky width=480 height=104></canvas><div id=when></div><h1>Mis misiones</h1><div id=xp class=xp></div><button id=coins onclick="openStore()" aria-label="Ver monedas y tienda"></button></section>
+<div class=views><button id=tasksTab onclick="view(false)">Misiones</button><button id=heroTab onclick="view(true)">Personaje</button><button id=shopTab onclick="openStore()">Tienda</button><button id=streak onclick="showStreak()"></button></div><section id=store hidden></section><section id=character hidden></section><div id=board><form id=quick><input aria-label="Nueva tarea" id=title maxlength=150 placeholder="¿Qué quieres hacer?" autocomplete=off><button class=details type=button onclick="edit()">+ Detalles</button><button class=action>Agregar tarea</button></form>
+<div class=tools><div class=tabs id=tabs></div><span id=count></span></div><section id=list></section>
+</div><footer>Tu lista y tus puntos son independientes del dúo. <button onclick="profile()">Guardar clave de acceso</button></footer></main>
+<dialog id=modal></dialog><div class=msg id=msg hidden role=status></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function skyline(){
+ const c=$('sky').getContext('2d')
+ let seed=767,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ let g=c.createLinearGradient(0,0,0,94)
+ ;['#402a82','#9852ac','#ff719d','#ffb26a','#ffdb83'].forEach((x,i)=>g.addColorStop(i/4,x));rect(0,0,480,104,g)
+ for(let j=0;j<64;j++)rect(rand()*480,rand()*36,1,1,'#ffe6ec')
+ for(let j=-30;j<=30;j++){let w=Math.sqrt(900-j*j);if(j<5||j%5!==0)rect(358-w,44+j,w*2,1,j<0?'#ffed98':'#ffcf75')}
+ for(let i=0;i<30;i++)rect(rand()*480,18+rand()*45,rand()*32+5,1,'#ffb0a644')
+ for(let j=0;j<3;j++)for(let x=0;x<480;x+=2)rect(x,55+j*12+Math.sin(x/20+j)*9+Math.sin(x/7)*3+rand()*3,2,70,['#994b88','#593877','#362858'][j])
+ for(let x=0;x<480;x+=9){
+ let h=12+rand()*18+(Math.abs(x-358)>33?rand()*26:0),y=104-h
+ rect(x,y,10,h+2,'#191831');rect(x+2,y-2,6,2,'#191831')
+ if(rand()<.17){rect(x+5,y-14,1,14,'#191831');rect(x+5,y-14,1,1,'#ff689b')}
+ for(let row=y+3;row<104;row+=4)for(let k=1;k<8;k+=3)if(rand()<.4)rect(x+k,row,2,1,rand()>.4?'#ff9674':'#a976b5')
+ }
+ for(let i=0;i<22;i++)rect(253+i,20+Math.abs(i-11)*.45,1,1,'#211e43')
+}
+skyline()
+const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
+let token=localStorage.soloSecret||newKey(),items=[],rev=0,filter=0,ready=false,busy=false,timer
+const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})
+/*shop*/
+/*stats*/
+function notice(text,undo=''){
+ clearTimeout(timer);$('msg').hidden=false;$('msg').innerHTML=esc(text)+(undo?'<button onclick="toggle(\''+undo+'\')">Deshacer</button>':'')
+ timer=setTimeout(()=>$('msg').hidden=true,4500)
+}
+function problem(e){const text=e.name==='TypeError'||e.name==='TimeoutError'?'No se pudo conectar. Vuelve a intentarlo.':e.message;if($('modal').open)$('error').textContent=text;else notice(text)}
+async function request(op,fields={},secret=token){
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Duo-Key':secret},body:JSON.stringify({action:'solo.'+op,rev,...fields}),signal:AbortSignal.timeout(12000)})
+ const data=await r.json()
+ if(!r.ok)throw Object.assign(Error(data.error),{status:r.status})
+ return data
+}
+function apply(data){wallet=data.wallet||emptyWallet();rev=data.rev;items=data.items;ready=true;render()}
+async function load(){
+ if(busy)return
+ const key=token
+ if(!localStorage.soloSecret){apply({rev:0,items:[]});return}
+ try{let d=await request('list');if(token===key&&d.rev>=rev&&!busy)apply(d)}
+ catch(e){if(!ready)$('list').innerHTML='<button class=action onclick="load()">Reintentar</button>';problem(e)}
+}
+async function save(op,data,after){
+ if(!ready||busy)return
+ busy=true
+ try{
+  if(localStorage.soloSecret&&localStorage.soloSecret!==token)throw Error('Vuelve a abrir la lista para sincronizarla.')
+  localStorage.soloSecret=token
+  let d=await request(op,data)
+  $('modal').close();$('msg').hidden=true
+  after?.(d);apply(d)
+ }catch(e){problem(e);if(e.status===409)setTimeout(load,10)}finally{busy=false}
+}
+function render(){
+ const today=day(),pending=items.filter(t=>!t.done).sort((a,b)=>Number(b.important)-Number(a.important)||(a.due||'z').localeCompare(b.due||'z')||b.created-a.created)
+ const done=items.filter(t=>t.done).sort((a,b)=>b.done-a.done),n=done.length
+ const groups=[pending,pending.filter(t=>t.due&&t.due<=today),done]
+ updateHero()
+ $('when').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})
+ $('xp').innerHTML='<b>★ Nivel '+(1+Math.floor(n/4))+'</b><progress max=200 value="'+n%4*50+'"></progress><span>'+n%4*50+' / 200 XP</span>'
+ $('tabs').innerHTML=['Pendientes','Hoy','Hechas'].map((label,i)=>'<button aria-pressed="'+(i===filter)+'" onclick="choose('+i+')">'+label+' <span>'+groups[i].length+'</span></button>').join('')
+ $('count').textContent=n*50+' XP en total'
+ $('list').innerHTML=groups[filter].map(t=>{
+ const late=t.due&&t.due<today&&!t.done
+ const meta=['<b class=trait style="color:'+colors[attr(t)]+'">'+traits[attr(t)]+'</b>',t.important?'<b style="color:#ffdc61">★ Prioridad</b>':'',t.done?'Completada el '+fmt(dateOf(t)):t.due?'<span class="'+(late?'late':'')+'">'+(late?'Venció el ':'')+(t.due===today?'Hoy':fmt(t.due))+'</span>':'',t.place?'<a rel=noopener target=_blank href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.place)+'">⌖ '+esc(t.place)+'</a>':''].filter(Boolean)
+ return '<div class="task '+(t.done?'done':'')+'"><button class=check aria-label="'+(t.done?'Reabrir':'Completar')+' tarea" onclick="toggle(\''+t.id+'\')">'+(t.done?'✓':'')+'</button><div class=body><button class=edit onclick="edit(\''+t.id+'\')">'+esc(t.title)+'</button>'+(meta.length?'<div class=meta>'+meta.join('')+'</div>':'')+'</div><span class=reward>+50 XP'+(t.paid?'':'<br>+10 ◉')+'</span></div>'
+ }).join('')||empty()
+}
+function empty(){
+ const title=filter===2?'Tu historial empieza aquí':filter===1?'Hoy estás al día':items.length?'¡Todo listo!':'Tu primera misión'
+ return '<div class=empty><div class=star>★</div><h2>'+title+'</h2><p>'+(filter===2?'Cada tarea completada suma 50 XP.':filter===1?'Aquí aparecen las tareas de hoy y las vencidas.':items.length?'Completaste todos tus pendientes.':'Escribe un pendiente arriba o elige una idea para personalizarla.')+'</p>'+(!filter&&!items.length?'<div class=chips>'+['Estudiar 30 minutos','Hacer el súper','Salir a caminar'].map(x=>'<button onclick="idea(this.textContent)">'+x+'</button>').join('')+'</div>':'')+'</div>'
+}
+function idea(v){$('title').value=v;edit()}
+function choose(i){filter=i;render()}
+function toggle(id){
+ let t=items.find(t=>t.id===id);if(!t)return
+ let done=!t.done
+ save('done',{id,done,zone:Intl.DateTimeFormat().resolvedOptions().timeZone},d=>{
+  const a=stats(items,day()),b=stats(d.items,day())
+  let text='Tarea reabierta · −50 XP'
+  if(done)branch=attr(t);if(done)text=(b.level>a.level?'¡Nivel '+b.level+'! ':b.unlocked>a.unlocked?'¡Habilidad desbloqueada! ':'')+'+50 XP · '+traits[attr(t)]+(t.paid?'':' · +10 monedas')
+  notice(text,done?id:'')
+ })
+}
+function show(title,html){
+ $('modal').innerHTML='<button aria-label="Cerrar" class=close onclick="document.querySelector(\'dialog\').close()">×</button><h2>'+title+'</h2><div id=error role=alert></div>'+html
+ if(!$('modal').open)$('modal').showModal()
+}
+function edit(id,seedTask){
+ let t=items.find(t=>t.id===id)||seedTask||{title:$('title').value,due:filter===1?day():'',place:''}
+ show(id?'Editar tarea':'Nueva tarea','<form id=editor><label>Tarea<input name=task required maxlength=150 value="'+esc(t.title)+'"></label><label>Atributo<select name=trait>'+traits.map((label,i)=>'<option value="'+i+'" '+(attr(t)===i?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label>Fecha opcional<input type=date name=due value="'+esc(t.due)+'"></label><label>Lugar opcional<input name=place maxlength=100 placeholder="Lugar o dirección en Google Maps" value="'+esc(t.place)+'"></label><label class=tick><input type=checkbox name=important '+(t.important?'checked':'')+'>Marcar como prioritaria</label><button class=action>Guardar tarea</button></form>'+(id?'<button class="plain danger" id=remove>Eliminar tarea</button>':''))
+ const f=$('editor')
+ let chosen=!!id||!!seedTask
+ f.trait.onchange=()=>chosen=true
+ f.task.oninput=()=>{if(!chosen)f.trait.value=guess(f.task.value)}
+ f.task.focus()
+ f.onsubmit=e=>{e.preventDefault();save(id?'edit':'add',{id,trait:Number(f.trait.value),title:f.task.value,due:f.due.value,place:f.place.value,important:f.important.checked},()=>{if(!id){filter=0;if(!seedTask)$('title').value='';view(false)}else if(filter===1)filter=0;notice('Tarea guardada')})}
+ if(id)$('remove').onclick=()=>{show('¿Eliminar tarea?','<p>'+esc(t.title)+'</p>'+(t.done?'<p>También se restarán sus 50 XP.</p>':'')+'<button class=action id=yes>Eliminar</button><button class=plain id=no>Cancelar</button>');$('yes').onclick=()=>save('remove',{id},()=>notice('Tarea eliminada'));$('no').onclick=()=>edit(id)}
+}
+$('quick').onsubmit=e=>{e.preventDefault();const title=$('title').value.trim();if(!title)return edit();save('add',{title,trait:guess(title),due:filter===1?day():''},()=>{if(filter===2)filter=0;if($('title').value.trim()===title)$('title').value='';notice('Tarea agregada')})}
+function profile(){
+ show('Mi lista privada','<p>Tu lista se guarda en línea con una clave individual. Quien tenga esa clave podrá leer y cambiar tus tareas. Guárdala en un lugar seguro.</p>'+(rev?'<button class=action onclick="reveal()">Ver mi clave</button>':'<p>Agrega una tarea para obtener tu clave.</p>')+'<button class=plain onclick="restore()">Abrir otra lista con clave</button>'+(rev?'<button class="plain danger" onclick="leave()">Cerrar lista en este dispositivo</button>':''))
+}
+function reveal(){
+ show('Clave individual','<p>Es distinta de tu clave de pareja.</p><input id=secret readonly value="'+token+'"><button class=action id=copy>Copiar clave</button><button class=plain onclick="profile()">Volver</button>')
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(token);$('copy').textContent='Copiada'}catch{$('secret').select();$('error').textContent='Copia el texto seleccionado.'}}
+}
+function leave(){
+ show('Cerrar lista','<p>Solo podrás recuperarla con tu clave individual.</p><button class=action onclick="reveal()">Guardar mi clave</button><button class=plain id=exit>Ya la guardé, cerrar lista</button>')
+ $('exit').onclick=()=>{localStorage.removeItem('soloSecret');location.reload()}
+}
+function restore(){
+ show('Abrir otra lista',(rev?'<p>Guarda primero la clave actual para poder volver a esta lista.</p>':'')+'<form id=login><label>Clave individual<input type=password name=secret required autocomplete=off></label><button class=action>Abrir lista</button></form>')
+ $('login').onsubmit=async e=>{e.preventDefault();let k=e.target.secret.value.trim();try{let data=await request('list',{},k);if(!data.rev)throw Error('No se encontró esa lista.');localStorage.soloSecret=token=k;filter=0;$('modal').close();$('title').value='';apply(data)}catch(err){problem(err)}}
+}
+window.addEventListener('storage',e=>{if(e.key==='soloSecret'&&e.newValue!==token)location.reload()})
+window.addEventListener('pageshow',()=>{if(localStorage.soloSecret!==token&&rev)location.reload()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
+let lastDay=day()
+setInterval(()=>{if(lastDay!==day()){lastDay=day();if(ready)render()}},30000)
+load()
+</script></html>

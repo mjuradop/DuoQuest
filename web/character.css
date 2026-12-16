@@ -1,0 +1,255 @@
+.views,
+.identity,
+.attribute,
+.split,
+.week {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.views {
+  margin-top: 20px;
+  border-bottom: 1px solid #3c394c;
+  gap: 20px;
+}
+.views button {
+  color: #c5c1d7;
+  padding: 12px 0 14px;
+  border-bottom: 3px solid transparent;
+}
+.views button[aria-pressed="true"] {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+.views #streak {
+  margin-left: auto;
+  color: var(--gold);
+  background: #322b29;
+  border-radius: 20px;
+  padding: 8px 15px;
+  border: none;
+  margin-bottom: 5px;
+}
+#character {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.sheet,
+.tree {
+  border-radius: 18px;
+  border: 1px solid #39394d;
+  padding: 22px;
+  background: #1e1e2f;
+  min-width: 0;
+}
+.identity {
+  margin-bottom: 20px;
+}
+.identity svg {
+  width: 70px;
+  background: #474067;
+  border-radius: 14px;
+  flex: none;
+}
+.identity h2 {
+  font-size: 22px;
+  margin: 3px 0 6px;
+}
+.identity small {
+  color: var(--gold);
+}
+.identity span,
+.totals,
+.node span {
+  font-size: 14px;
+  color: #c7c6d9;
+}
+h3 {
+  font-size: 16px;
+  margin: 6px 0 12px;
+}
+.attribute {
+  width: 100%;
+  border: 1px solid transparent;
+  padding: 12px 10px;
+  border-radius: 11px;
+  margin: 5px 0;
+  background: #29283d;
+}
+.attribute b {
+  color: var(--accent);
+  margin-right: auto;
+}
+.attribute span {
+  font-size: 14px;
+}
+.attribute[aria-pressed="true"],
+.attribute:hover {
+  border-color: var(--accent);
+  background: #151420;
+}
+.tree {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, #353151, #1e1d30 78%);
+}
+.tree small {
+  color: var(--accent);
+}
+.tree h2 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+.nodes {
+  margin: 22px auto 12px;
+  max-width: 420px;
+}
+.node {
+  flex-direction: column;
+  gap: 6px;
+  background: #171624;
+  color: #deddec;
+  border: 1px solid #696680;
+  padding: 12px 6px;
+  width: 48%;
+  min-height: 75px;
+  border-radius: 13px;
+}
+.node:last-child:not(.split .node) {
+  width: 65%;
+}
+.node:hover {
+  border-color: var(--accent);
+}
+.node.lit {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.split {
+  justify-content: space-between;
+}
+.fork {
+  width: 52%;
+  height: 18px;
+  border: 2px solid #8982ad;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  margin: 17px auto 0;
+  position: relative;
+}
+.fork:before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  height: 18px;
+  width: 2px;
+  background: #8982ad;
+  left: 50%;
+}
+.flip {
+  transform: rotate(180deg);
+  margin: 0 auto 17px;
+}
+.tree p,
+.sheet p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dim);
+  margin: 16px 0;
+}
+.sheet p {
+  margin-bottom: 0;
+}
+.tree .action {
+  background: var(--accent);
+  width: 100%;
+}
+.week {
+  gap: 5px;
+  justify-content: space-between;
+}
+.week span {
+  display: grid;
+  gap: 5px;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 10px;
+  flex: 1;
+  background: #37344b;
+  color: #ddd;
+}
+.week .lit {
+  background: #ffdc61;
+  color: #151424;
+}
+select {
+  display: block;
+  margin-top: 7px;
+  font: inherit;
+  color: #151424;
+  background: #fff;
+  padding: 12px;
+  border-radius: 9px;
+  width: 100%;
+}
+.msg {
+  z-index: 5;
+}
+@media (max-width: 780px) {
+  #character {
+    grid-template-columns: 1fr;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .identity,
+  h3,
+  .sheet p {
+    grid-column: 1/-1;
+  }
+  .identity,
+  h3 {
+    margin: 0 0 5px;
+  }
+  .sheet p {
+    margin-top: 6px;
+  }
+  .attribute {
+    font-size: 14px;
+    gap: 4px;
+    padding: 11px 5px;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+  .attribute span {
+    font-size: 12px;
+  }
+  .attribute span:last-child {
+    display: none;
+  }
+  .sheet,
+  .tree {
+    padding: 15px;
+  }
+  .views {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .views #streak {
+    padding: 8px 10px;
+  }
+  .node span {
+    font-size: 13px;
+  }
+  .msg {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .hero {
+    padding-top: 25px;
+  }
+}

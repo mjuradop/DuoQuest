@@ -1,0 +1,209 @@
+#coins {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  background: #211933;
+  color: #ffe16c;
+  border: 1px solid #94764e;
+  border-radius: 20px;
+  padding: 9px 15px;
+  font: bold 17px monospace;
+}
+.storegrid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 22px;
+}
+.storegrid aside,
+.shopbody {
+  background: #202031;
+  border: 1px solid #3e3b55;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.room {
+  width: 100%;
+  display: block;
+}
+.flat {
+  position: relative;
+}
+.tenant {
+  position: absolute;
+  width: 23%;
+  bottom: 8%;
+  left: 40%;
+}
+.tenant svg {
+  display: block;
+}
+.caption,
+.shopbody {
+  padding: 20px;
+}
+.caption small {
+  color: #ffce68;
+}
+.caption h2 {
+  margin-top: 9px;
+}
+.storegrid p,
+.receipt span {
+  font-size: 14px;
+  color: #c8c3dd;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.storetabs {
+  display: flex;
+  border-radius: 12px;
+  padding: 4px;
+  background: #141420;
+}
+.storetabs button {
+  flex: 1;
+  padding: 11px 5px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.storetabs button[aria-pressed="true"] {
+  background: #ffdb69;
+  color: #201c31;
+}
+.product,
+.receipt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #3d3950;
+  padding: 14px 0;
+}
+.preview {
+  width: 76px;
+  background: #352e50;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.preview svg {
+  width: 100%;
+  max-height: 58px;
+  display: block;
+}
+.product > div:not(.preview) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.product span {
+  display: block;
+  color: var(--gold);
+  margin-top: 5px;
+  font: 13px monospace;
+}
+.product button {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--pink);
+  color: #221428;
+  font-size: 14px;
+}
+.product button:disabled {
+  background: #3b364d;
+  color: #ddd;
+  cursor: default;
+  opacity: 1;
+}
+.product .trash {
+  background: transparent;
+  font-size: 20px;
+  color: #f994b8;
+  padding: 6px;
+}
+.receipt {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.receipt span {
+  flex: none;
+}
+#goods > .action,
+#goods h3 {
+  margin-top: 18px;
+}
+.reward {
+  text-align: right;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  .storegrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .storegrid aside {
+    display: flex;
+    align-items: center;
+  }
+  .flat {
+    width: 48%;
+  }
+  .caption,
+  .shopbody {
+    padding: 12px;
+  }
+  .caption h2 {
+    font-size: 18px;
+    letter-spacing: -0.6px;
+  }
+  .caption small {
+    font-size: 10px;
+  }
+  .caption p {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .views {
+    gap: 10px;
+  }
+  .views button {
+    font-size: 13px;
+  }
+  .views #streak {
+    padding: 7px 6px;
+  }
+  .product {
+    gap: 9px;
+  }
+  .product strong {
+    font-size: 14px;
+  }
+  .preview {
+    width: 60px;
+  }
+  .product button {
+    padding: 9px;
+  }
+  #coins {
+    top: 13px;
+    right: 10px;
+    font-size: 14px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 370px) {
+  .views {
+    gap: 6px;
+  }
+  .views button {
+    font-size: 12px;
+  }
+  .views #streak {
+    padding: 6px 3px;
+  }
+  #when {
+    font-size: 10px;
+  }
+}
