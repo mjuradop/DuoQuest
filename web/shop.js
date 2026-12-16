@@ -7,12 +7,12 @@ const emptyWallet = () => ({
   history: [],
 });
 let wallet = emptyWallet(),
-  shopping = location.hash === "#tienda",
+  shopping = ["#shop", "#tienda"].includes(location.hash),
   section = "look";
 function openStore() {
   shopping = true;
   onHero = false;
-  history.replaceState(null, "", "#tienda");
+  history.replaceState(null, "", "#shop");
   if (ready) updateHero();
 }
 function room(id) {
@@ -103,9 +103,9 @@ function drawStore() {
     room(current) +
     "<div class=tenant>" +
     avatar(summary.level) +
-    "</div></div><div class=caption><small>Mi apartamento</small><h2>" +
+    "</div></div><div class=caption><small>My apartment</small><h2>" +
     catalog[current][1] +
-    "</h2><p>Atuendo · " +
+    "</h2><p>Outfit · " +
     catalog[look][1] +
     "</p></div></aside><div class=shopbody><div class=storetabs>" +
     ["look", "home", "reward"]
@@ -116,7 +116,7 @@ function drawStore() {
           '" onclick="category(\'' +
           k +
           "')\">" +
-          ["Ropa", "Viviendas", "Premios"][i] +
+          ["Outfits", "Homes", "Rewards"][i] +
           "</button>",
       )
       .join("") +
@@ -135,24 +135,24 @@ function drawStore() {
           "</div><div><strong>" +
           name +
           "</strong><span>" +
-          (owned ? "En tu colección" : "◉ " + cost) +
+          (owned ? "Owned" : "◉ " + cost) +
           "</span></div><button " +
           (active || need ? "disabled" : "") +
           ' onclick="equip(' +
           i +
           ')">' +
           (active
-            ? "En uso"
+            ? "In use"
             : owned
-              ? "Usar"
+              ? "Equip"
               : need
-                ? "Faltan " + (cost - wallet.coins)
-                : "Comprar") +
+                ? "Need " + (cost - wallet.coins)
+                : "Buy") +
           "</button></div>"
         );
       })
       .join("") +
-    "<p>Ganas 10 monedas la primera vez que completas cada tarea. La ropa y los apartamentos que compres se quedan en tu colección.</p>";
+    "<p>Earn 10 coins the first time you finish each task. Keep every outfit and apartment you buy.</p>";
 }
 function category(v) {
   section = v;
@@ -161,23 +161,23 @@ function category(v) {
 function equip(i) {
   const [, name, cost] = catalog[i];
   if (wallet.owned.includes(i))
-    return save("equip", { sku: i }, () => notice("En uso · " + name));
+    return save("equip", { sku: i }, () => notice("In use · " + name));
   show(
-    "Confirmar compra",
+    "Confirm purchase",
     "<p>" +
       name +
-      " cuesta " +
+      " costs " +
       cost +
-      " monedas. Te quedarán " +
+      " coins. Balance after purchase · " +
       (wallet.coins - cost) +
-      ".</p><button id=buy class=action>Comprar y usar</button>",
+      ".</p><button id=buy class=action>Buy and equip</button>",
   );
   $("buy").onclick = () =>
-    save("equip", { sku: i }, () => notice("En uso · " + name));
+    save("equip", { sku: i }, () => notice("In use · " + name));
 }
 function rewards() {
   $("goods").innerHTML =
-    '<p>Elige premios que puedas darte, como una tarde de cine. El canje descuenta monedas y deja un registro. Tú decides cómo disfrutar el premio.</p><button class=action onclick="newReward()">+ Crear premio</button>' +
+    '<p>Set your own rewards, like a movie night. Redeeming a reward deducts coins and logs the exchange. You arrange the treat yourself.</p><button class=action onclick="newReward()">+ Create reward</button>' +
     wallet.rewards
       .map(
         (r, i) =>
@@ -191,15 +191,15 @@ function rewards() {
           (wallet.coins < r.price ? "disabled" : "") +
           ">" +
           (wallet.coins < r.price
-            ? "Faltan " + (r.price - wallet.coins)
-            : "Canjear") +
-          '</button><button class=trash aria-label="Retirar premio" onclick="redeem(' +
+            ? "Need " + (r.price - wallet.coins)
+            : "Redeem") +
+          '</button><button class=trash aria-label="Remove reward" onclick="redeem(' +
           i +
           ',true)">×</button></div>',
       )
       .join("") +
     (wallet.history.length
-      ? "<h3>Últimos canjes</h3>" +
+      ? "<h3>Recent redemptions</h3>" +
         wallet.history
           .map(
             (r) =>
@@ -216,38 +216,38 @@ function rewards() {
 }
 function newReward() {
   show(
-    "Nuevo premio",
-    '<form id=rewardForm><label>Nombre<input required maxlength=75 name=prize placeholder="Un café especial"></label><label>Precio en monedas<input name=price type=number required min=1 max=15000 step=1 value=20></label><button class=action>Guardar premio</button></form>',
+    "New reward",
+    '<form id=rewardForm><label>Name<input required maxlength=75 name=prize placeholder="A special coffee"></label><label>Price in coins<input name=price type=number required min=1 max=15000 step=1 value=20></label><button class=action>Save reward</button></form>',
   );
   $("rewardForm").onsubmit = (e) => {
     e.preventDefault();
     save(
       "reward",
       { title: e.target.prize.value, price: Number(e.target.price.value) },
-      () => notice("Premio guardado"),
+      () => notice("Reward saved"),
     );
   };
 }
 function redeem(i, remove = false) {
   let r = wallet.rewards[i];
   show(
-    remove ? "Retirar premio" : "Canjear premio",
+    remove ? "Remove reward" : "Redeem reward",
     "<p>" +
       esc(r.title) +
       "</p><p>" +
       (remove
-        ? "Se quitará de tu catálogo. Conservarás los canjes anteriores."
-        : "Usarás " +
+        ? "This removes the reward from your catalog. Past redemptions stay in your history."
+        : "You will spend " +
           r.price +
-          " monedas. Quedarán " +
+          " coins. Remaining balance · " +
           (wallet.coins - r.price) +
           ".") +
       "</p><button class=action id=confirmPrize>" +
-      (remove ? "Retirar" : "Confirmar canje") +
+      (remove ? "Remove" : "Confirm redemption") +
       "</button>",
   );
   $("confirmPrize").onclick = () =>
     save(remove ? "retire" : "redeem", { id: r.id }, () =>
-      notice(remove ? "Premio retirado" : "¡Premio canjeado!"),
+      notice(remove ? "Reward removed" : "Reward redeemed!"),
     );
 }

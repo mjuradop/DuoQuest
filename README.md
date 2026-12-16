@@ -1,6 +1,6 @@
 # DúoQuest
 
-DúoQuest turns personal tasks and shared errands into quests. The interface is in Spanish. Try the [individual demo](https://duo-quest-jrz-27.sharpchair258.chatgpt.site/individual) or the [two-player map](https://duo-quest-jrz-27.sharpchair258.chatgpt.site/).
+DúoQuest turns personal tasks and shared errands into quests. The interface is in English. Task suggestions recognize both English and Spanish. Try the [individual demo](https://duo-quest-jrz-27.sharpchair258.chatgpt.site/individual) or the [two-player map](https://duo-quest-jrz-27.sharpchair258.chatgpt.site/).
 
 ## Try it locally
 
@@ -11,7 +11,7 @@ npm test
 npm run dev
 ~~~
 
-Open [individual mode](http://127.0.0.1:3000/individual). Add “Estudiar programación” and complete it. Check the Intelligence branch under **Personaje**, then spend the first 10 coins on **Chamarra menta** under **Tienda**. Reopen and complete the same task to verify that its coins cannot be earned twice.
+Open [individual mode](http://127.0.0.1:3000/individual). Add “Study programming” and complete it. Check the Intelligence branch under **Character**, then spend the first 10 coins on **Mint jacket** under **Shop**. Reopen and complete the same task to verify that its coins cannot be earned twice.
 
 For [two-player mode](http://127.0.0.1:3000/), open one normal and one private browser window. Create a duo, enter the single-use code in the other window, and try requesting a coffee. The recipient selects a destination and marks the delivery. The requester confirms it.
 

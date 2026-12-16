@@ -1,9 +1,9 @@
 const traits = [
-  "Fuerza",
-  "Inteligencia",
-  "Disciplina",
-  "Finanzas",
-  "Carisma",
+  "Strength",
+  "Intelligence",
+  "Discipline",
+  "Finance",
+  "Charisma",
   "Romance",
 ];
 function guess(s) {
@@ -11,22 +11,22 @@ function guess(s) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-  if (/novi[oa]|pareja|aniversario|romantic|flores|espos[oa]/.test(v)) return 5;
-  if (/ahorr|presupuesto|gasto|banco|finanz|pagar|dinero|factura/.test(v))
+  if (/date night|partner|girlfriend|boyfriend|spouse|anniversary|flowers|novi[oa]|pareja|aniversario|romantic|flores|espos[oa]/.test(v)) return 5;
+  if (/budget|money|bank|bills?|expense|savings?|finance|subscription|ahorr|presupuesto|gasto|banco|finanz|pagar|dinero|factura/.test(v))
     return 3;
   if (
-    /entren|gimnasio|pesas|correr|trotar|caminar|gym|ejercicio|yoga|nadar|bici/.test(
+    /exercise|walk|\brun(?:ning)?\b|swim|cycling|workout|strength|weights|entren|gimnasio|pesas|correr|trotar|caminar|gym|ejercicio|yoga|nadar|bici/.test(
       v,
     )
   )
     return 0;
   if (
-    /estudi|leer|libro|examen|aprender|programa|curso|clase|repasar|codigo|python/.test(
+    /stud(y|ies)|reading|\bread\b|book|exam|learn|class|code|coding|lesson|course|estudi|leer|libro|examen|aprender|programa|curso|clase|repasar|codigo|python/.test(
       v,
     )
   )
     return 1;
-  if (/amig|llamar|reunion|familia|visitar|convivir|networking/.test(v))
+  if (/friend|call|meet|family|visit|amig|llamar|reunion|familia|visitar|convivir|networking/.test(v))
     return 4;
   return 2;
 }

@@ -32,35 +32,35 @@ function purchase(b, w) {
   };
   if (b.action === "solo.equip") {
     const sku = b.sku;
-    if (!Number.isInteger(sku) || !catalog[sku]) return "Artículo inválido.";
+    if (!Number.isInteger(sku) || !catalog[sku]) return "Invalid item.";
     const [slot, , price] = catalog[sku];
     if (!w.owned.includes(sku)) {
-      if (!charge(price)) return "Te faltan monedas.";
+      if (!charge(price)) return "Not enough coins.";
       w.owned.push(sku);
     }
     w[slot] = sku;
   } else if (b.action === "solo.reward") {
     const title = clean(b.title, 75);
     if (!title || !Number.isInteger(b.price) || b.price < 1 || b.price > 15000)
-      return "Revisa el nombre y el costo.";
+      return "Check the name and price.";
     if (w.rewards.length >= 40)
-      return "Puedes tener hasta 40 recompensas activas.";
+      return "You can have up to 40 active rewards.";
     w.rewards.push({ id: random(12), title, price: b.price });
   } else {
     const i = w.rewards.findIndex((r) => r.id === b.id);
-    if (i < 0) return "Recompensa no encontrada.";
+    if (i < 0) return "Reward not found.";
     if (b.action === "solo.retire") w.rewards.splice(i, 1);
     else if (b.action === "solo.redeem") {
       const reward = w.rewards[i];
-      if (!charge(reward.price)) return "Te faltan monedas.";
+      if (!charge(reward.price)) return "Not enough coins.";
       w.history.unshift({ ...reward, date: Date.now() });
       w.history = w.history.slice(0, 50);
-    } else return "Acción inválida.";
+    } else return "Invalid action.";
   }
 }
 async function personal(b, key, sql) {
   if (!/^[0-9a-f]{64}$/.test(key))
-    return error("Clave individual inválida.", 401);
+    return error("Invalid personal list key.", 401);
   const hash = await digest(key);
   const row = await sql(
     "SELECT revision,items,wallet FROM solo_lists WHERE owner_hash=?",
@@ -73,7 +73,7 @@ async function personal(b, key, sql) {
   if (op === "solo.list") return reply({ rev, items, wallet });
   if (b.rev !== rev)
     return error(
-      "La lista cambió en otro dispositivo. Recarga antes de continuar.",
+      "This list changed on another device. Reload before continuing.",
       409,
     );
   let task = items.find((t) => t.id === b.id);
@@ -94,23 +94,23 @@ async function personal(b, key, sql) {
           !Number.isFinite(Date.parse(due)) ||
           new Date(due).toISOString().slice(0, 10) !== due))
     )
-      return error("Revisa la tarea y su fecha.");
+      return error("Check the task and due date.");
     if (op === "solo.add") {
       if (items.length >= 1500)
         return error(
-          "Lista llena. Elimina alguna tarea antigua para añadir otra.",
+          "Your list is full. Delete an old task to make room.",
         );
       task = { id: random(12), created: Date.now(), done: 0 };
       items.unshift(task);
     }
-    if (!task) return error("Tarea no encontrada.", 404);
+    if (!task) return error("Task not found.", 404);
     if (b.trait !== undefined) {
       if (!Number.isInteger(b.trait) || b.trait < 0 || b.trait >= 6)
-        return error("Atributo inválido.");
+        return error("Invalid attribute.");
       task.trait = b.trait;
     }
     Object.assign(task, { title, due, place, important: b.important === true });
-  } else if (!task) return error("Tarea no encontrada.", 404);
+  } else if (!task) return error("Task not found.", 404);
   else if (op === "solo.done") {
     if (b.done === true && !task.done) {
       task.done = Date.now();
@@ -135,7 +135,7 @@ async function personal(b, key, sql) {
       delete task.completedDay;
     }
   } else if (op === "solo.remove") items.splice(items.indexOf(task), 1);
-  else return error("Acción inválida.");
+  else return error("Invalid action.");
   const data = JSON.stringify(items);
   const result = rev
     ? await sql(
@@ -152,7 +152,7 @@ async function personal(b, key, sql) {
         JSON.stringify(wallet),
       ).run();
   if (!result.meta.changes)
-    return error("La lista cambió. Actualiza para ver la última versión.", 409);
+    return error("This list changed. Refresh to see the latest version.", 409);
   return reply({ rev: rev + 1, items, wallet });
 }
 async function api(request, db) {
@@ -161,18 +161,18 @@ async function api(request, db) {
     request.headers.get("content-type") !== "application/json" ||
     request.headers.get("sec-fetch-site") === "cross-site"
   )
-    return error("Solicitud inválida.", 403);
+    return error("Invalid request.", 403);
   if (Number(request.headers.get("content-length")) > 4096)
-    return error("Petición demasiado larga.");
+    return error("Request too large.");
   const b = await request.json().catch(() => null);
-  if (!b || typeof b.action !== "string") return error("Petición inválida.");
+  if (!b || typeof b.action !== "string") return error("Invalid request.");
   const sql = (query, ...args) => db.prepare(query).bind(...args);
   const name = clean(b.name, 24),
     act = b.action;
   let key = request.headers.get("X-Duo-Key") || "";
   if (act.startsWith("solo.")) return personal(b, key, sql);
   if (["start", "join"].includes(act)) {
-    if (!name) return error("Escribe tu nombre.");
+    if (!name) return error("Enter your name.");
     key = random(24);
     if (act === "start") {
       let code = random(8);
@@ -192,7 +192,7 @@ async function api(request, db) {
       await digest(code),
       Date.now(),
     ).first();
-    if (!row) return error("Código inválido, vencido o ya usado.");
+    if (!row) return error("This code is invalid, expired, or already used.");
     let data = JSON.parse(row.data);
     data.names.push(name);
     let r = await sql(
@@ -205,17 +205,17 @@ async function api(request, db) {
     ).run();
     return r.meta.changes
       ? reply({ key })
-      : error("El código cambió. Intenta de nuevo.", 409);
+      : error("The code changed. Try again.", 409);
   }
   if (!/^[a-f0-9]{48}$/.test(key))
-    return error("Revisa tu clave de acceso.", 401);
+    return error("Check your access key.", 401);
   let hash = await digest(key);
   let row = await sql(
     "SELECT * FROM duos WHERE first_key=? OR second_key=?",
     hash,
     hash,
   ).first();
-  if (!row) return error("Clave personal incorrecta.", 401);
+  if (!row) return error("Incorrect personal key.", 401);
   let me = Number(row.second_key === hash),
     data = JSON.parse(row.data),
     rev = row.revision;
@@ -230,7 +230,7 @@ async function api(request, db) {
     ).run();
     return r.meta.changes
       ? reply({ code })
-      : error("La cuenta ya está vinculada.");
+      : error("This account is already linked.");
   }
   let t = data.tasks.find((t) => t.id === b.id);
   if (act === "send") {
@@ -241,9 +241,9 @@ async function api(request, db) {
       !types.includes(b.type) ||
       (b.type === "Personalizada" && !place)
     )
-      return error("Revisa el mensaje y el destino.");
+      return error("Check the message and destination.");
     if (data.tasks.filter((t) => t.stage < 3).length >= 40)
-      return error("Tienen 40 misiones pendientes. Terminen o retiren alguna.");
+      return error("You have 40 pending quests. Finish or withdraw one first.");
     data.tasks.unshift({
       id: random(12),
       msg,
@@ -254,7 +254,7 @@ async function api(request, db) {
       dest: 0,
       created: Date.now(),
     });
-  } else if (!t || t.stage >= 3) return error("La misión ya terminó.", 409);
+  } else if (!t || t.stage >= 3) return error("This quest has already ended.", 409);
   else if (act === "cancel" && t.from === me && t.stage === 0)
     data.tasks = data.tasks.filter((v) => v !== t);
   else if (
@@ -289,7 +289,7 @@ async function api(request, db) {
     data.count++;
     let k = 0;
     data.tasks = data.tasks.filter((t) => t.stage < 3 || ++k <= 100);
-  } else return error("Acción no disponible para este perfil.", 403);
+  } else return error("This action is unavailable for your profile.", 403);
   let r = await sql(
     "UPDATE duos SET data=?,revision=revision+1 WHERE id=? AND revision=?",
     JSON.stringify(data),
@@ -298,7 +298,7 @@ async function api(request, db) {
   ).run();
   return r.meta.changes
     ? reply({ me, ...data, rev: rev + 1 })
-    : error("Hay cambios nuevos. Vuelve a intentarlo.", 409);
+    : error("Something changed. Please try again.", 409);
 }
 export default {
   async fetch(req, env) {
@@ -324,7 +324,7 @@ export default {
       );
     if (path === "/sw.js")
       return new Response(
-        "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('Conéctate a internet y vuelve a abrir Dúo Quest.',{headers:{'Content-Type':'text/plain;charset=UTF-8'}})))})",
+        "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('Connect to the internet and reopen Dúo Quest.',{headers:{'Content-Type':'text/plain;charset=UTF-8'}})))})",
         { headers: { "Content-Type": "text/javascript" } },
       );
     if (path === "/192.png" || path === "/512.png")

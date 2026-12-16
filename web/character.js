@@ -9,61 +9,61 @@ const colors = [
 const emblems = ["⚡", "✦", "◎", "◆", "✧", "♥"];
 const paths = [
   [
-    "Caminar 20 minutos",
-    "Completar un circuito de fuerza",
-    "Preparar la rutina de mañana",
-    "Diseñar mi plan de entrenamiento semanal",
+    "Walk for 20 minutes",
+    "Finish a strength circuit",
+    "Plan tomorrow’s workout",
+    "Build my weekly workout plan",
   ],
   [
-    "Estudiar 30 minutos",
-    "Resolver un problema sin consultar apuntes",
-    "Repasar lo aprendido ayer",
-    "Explicar un tema difícil con mis propias palabras",
+    "Study for 30 minutes",
+    "Solve a problem without checking my notes",
+    "Review yesterday’s lesson",
+    "Explain a difficult topic in my own words",
   ],
   [
-    "Terminar una tarea pendiente",
-    "Trabajar 25 minutos sin distracciones",
-    "Preparar mis tres prioridades de mañana",
-    "Cerrar un proyecto pendiente",
+    "Finish a pending task",
+    "Focus for 25 minutes",
+    "Set three priorities for tomorrow",
+    "Wrap up an unfinished project",
   ],
   [
-    "Registrar los gastos de hoy",
-    "Revisar mis suscripciones",
-    "Programar mi próximo ahorro",
-    "Preparar el presupuesto mensual",
+    "Log today’s expenses",
+    "Review my subscriptions",
+    "Schedule my next savings transfer",
+    "Plan my monthly budget",
   ],
   [
-    "Llamar a un amigo",
-    "Iniciar una conversación con alguien nuevo",
-    "Organizar una salida con amigos",
-    "Organizar una reunión de mi grupo",
+    "Call a friend",
+    "Start a conversation with someone new",
+    "Plan an outing with friends",
+    "Host a group meetup",
   ],
   [
-    "Escribir una nota para mi pareja",
-    "Preparar una sorpresa",
-    "Reservar una tarde para los dos",
-    "Planear una cita especial",
+    "Write a note to my partner",
+    "Plan a surprise",
+    "Set aside an afternoon for us",
+    "Plan a special date",
   ],
 ];
-const daysLabel = (n) => n + (n === 1 ? " día" : " días");
-const missionsLabel = (n) => n + (n === 1 ? " misión" : " misiones");
-let onHero = location.hash === "#personaje",
+const daysLabel = (n) => n + (n === 1 ? " day" : " days");
+const missionsLabel = (n) => n + (n === 1 ? " quest" : " quests");
+let onHero = ["#character", "#personaje"].includes(location.hash),
   branch = 2,
   summary;
 const rank = (n) =>
   n >= 20
-    ? "Leyenda"
+    ? "Legend"
     : n >= 10
-      ? "Veterano"
+      ? "Veteran"
       : n >= 5
-        ? "Especialista"
+        ? "Specialist"
         : n >= 2
-          ? "Explorador"
-          : "Principiante";
+          ? "Explorer"
+          : "Beginner";
 function view(v) {
   shopping = false;
   onHero = v;
-  history.replaceState(null, "", v ? "#personaje" : location.pathname);
+  history.replaceState(null, "", v ? "#character" : location.pathname);
   if (!ready) return;
   updateHero();
 }
@@ -77,13 +77,13 @@ function updateHero() {
   $("tasksTab").setAttribute("aria-pressed", !onHero && !shopping);
   $("heroTab").setAttribute("aria-pressed", onHero);
   $("streak").textContent =
-    "🔥 " + summary.streak + (summary.streak === 1 ? " día" : " días");
+    "🔥 " + summary.streak + (summary.streak === 1 ? " day" : " days");
   document.querySelector("h1").textContent = onHero
-    ? "Mi personaje"
-    : "Mis misiones";
+    ? "My character"
+    : "My quests";
   if (onHero) drawHero();
   if (shopping) {
-    document.querySelector("h1").textContent = "Mi tienda";
+    document.querySelector("h1").textContent = "My shop";
     drawStore();
   }
 }
@@ -99,7 +99,7 @@ function showStreak() {
       '<span class="' +
       (checked ? "lit" : "") +
       '">' +
-      d.toLocaleDateString("es-MX", { weekday: "short" }).slice(0, 2) +
+      d.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2) +
       "<b>" +
       d.getDate() +
       "</b>" +
@@ -108,20 +108,20 @@ function showStreak() {
     d.setDate(d.getDate() + 1);
   }
   show(
-    "Racha diaria",
-    "<p>Actual · " +
+    "Daily streak",
+    "<p>Current · " +
       daysLabel(summary.streak) +
-      " &nbsp; Récord · " +
+      " &nbsp; Best · " +
       daysLabel(summary.best) +
       "</p><div class=week>" +
       week +
       "</div><p>" +
       (summary.days.has(day())
-        ? "¡Hoy ya cuenta! Vuelve mañana para sumar otro día."
-        : "Completa una misión hoy para " +
-          (summary.streak ? "continuar" : "iniciar") +
-          " tu racha.") +
-      "</p><p>Cuenta un día por cada fecha con al menos una tarea terminada. Si pasa un día entero sin completar ninguna, la racha vuelve a cero.</p><button class=action onclick=\"view(false);document.querySelector('dialog').close()\">Ver misiones</button>",
+        ? "Today counts! Come back tomorrow to extend your streak."
+        : "Complete a quest today to " +
+          (summary.streak ? "continue" : "start") +
+          " your streak.") +
+      "</p><p>Finish at least one task each day to build your streak. Skip a full day and the streak resets.</p><button class=action onclick=\"view(false);document.querySelector('dialog').close()\">View quests</button>",
   );
 }
 function avatar(lvl, look = wallet.look) {
@@ -190,12 +190,12 @@ function avatar(lvl, look = wallet.look) {
 function drawHero() {
   let b = summary.branches[branch],
     c = colors[branch];
-  const names = ["Primer paso", "Práctica", "Constancia", "Dominio"];
+  const names = ["First step", "Practice", "Consistency", "Mastery"];
   const rules = [
-    "1 misión",
-    "3 misiones",
-    "2 días distintos",
-    "6 misiones en 2 días o más",
+    "1 quest",
+    "3 quests",
+    "2 different days",
+    "6 quests over at least 2 days",
   ];
   const node = (i) =>
     '<button class="node ' +
@@ -211,7 +211,7 @@ function drawHero() {
   $("character").innerHTML =
     "<div class=sheet><div class=identity>" +
     avatar(summary.level) +
-    "<div><small>Nivel " +
+    "<div><small>Level " +
     summary.level +
     "</small><h2>" +
     rank(summary.level) +
@@ -219,7 +219,7 @@ function drawHero() {
     summary.total * 50 +
     " XP · " +
     summary.unlocked +
-    "/24 habilidades</span></div></div><h3>Atributos</h3>" +
+    "/24 skills</span></div></div><h3>Attributes</h3>" +
     traits
       .map((name, i) => {
         let v = summary.branches[i];
@@ -240,9 +240,9 @@ function drawHero() {
         );
       })
       .join("") +
-    '<p>Cada misión suma 50 XP al personaje y a su atributo. Subes de nivel cada cuatro misiones.</p></div><div class=tree style="--accent:' +
+    '<p>Each quest adds 50 XP to your character and its attribute. Level up every four quests.</p></div><div class=tree style="--accent:' +
     c +
-    '"><small>Árbol de habilidades</small><h2>' +
+    '"><small>Skill tree</small><h2>' +
     traits[branch] +
     "</h2><div class=totals>" +
     missionsLabel(b.n) +
@@ -250,14 +250,14 @@ function drawHero() {
     daysLabel(b.days.size) +
     " · " +
     b.nodes.filter(Boolean).length +
-    "/4 desbloqueadas</div><div class=nodes>" +
+    "/4 unlocked</div><div class=nodes>" +
     node(0) +
     "<div class=fork></div><div class=split>" +
     node(1) +
     node(2) +
     '</div><div class="fork flip"></div>' +
     node(3) +
-    '</div><p>Elige una habilidad para ver su reto. Las habilidades se activan al cumplir los requisitos de esta rama.</p><button class=action onclick="train(0)">Entrenar ' +
+    '</div><p>Choose a skill to see its challenge. Meet the requirements in this branch to unlock it.</p><button class=action onclick="train(0)">Train ' +
     traits[branch] +
     "</button></div>";
 }
@@ -269,27 +269,27 @@ function skill(i) {
   const b = summary.branches[branch],
     open = b.nodes[i];
   let conditions = [
-    "Completa una misión de este atributo.",
-    "Completa tres misiones de este atributo.",
-    "Completa misiones de este atributo en dos fechas distintas.",
-    "Completa seis misiones de este atributo en al menos dos fechas distintas.",
+    "Complete one quest for this attribute.",
+    "Complete three quests for this attribute.",
+    "Complete quests for this attribute on two different days.",
+    "Complete six quests for this attribute across at least two days.",
   ];
   show(
-    ["Primer paso", "Práctica", "Constancia", "Dominio"][i],
+    ["First step", "Practice", "Consistency", "Mastery"][i],
     "<p>" +
       traits[branch] +
       " · " +
-      (open ? "Desbloqueada" : "Bloqueada") +
+      (open ? "Unlocked" : "Locked") +
       "</p><p>" +
       conditions[i] +
-      "</p><p>Llevas " +
+      "</p><p>You have completed " +
       missionsLabel(b.n) +
-      " en " +
+      " across " +
       daysLabel(b.days.size) +
-      ".</p><small>Reto</small><p>" +
+      ".</p><small>Challenge</small><p>" +
       paths[branch][i] +
       "</p><button class=action id=challenge>" +
-      (open ? "Agregar reto" : "Entrenar para desbloquear") +
+      (open ? "Add challenge" : "Train to unlock") +
       "</button>",
   );
   $("challenge").onclick = () => train(open ? i : 0);

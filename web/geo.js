@@ -9,14 +9,14 @@ const geo = L.map("scene", {
 L.control.attribution({ prefix: false }).addTo(geo);
 const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution:
-    '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Rutas OSRM',
+    '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OSRM routing',
   maxZoom: 19,
   updateWhenIdle: true,
 }).addTo(geo);
 let loaded = false;
 tiles.on("tileload", () => (loaded = true));
 tiles.on("tileerror", () => {
-  if (!loaded) $("sync").textContent = "No se pudo cargar el mapa base";
+  if (!loaded) $("sync").textContent = "Map unavailable";
 });
 const markers = L.layerGroup().addTo(geo),
   lines = L.layerGroup().addTo(geo);
@@ -57,7 +57,7 @@ function prepare(t) {
     delete poi[-1];
   }
   if (t?.point)
-    poi[-1] = [city, t.type, "Punto elegido", t.place || "", ...t.point];
+    poi[-1] = [city, t.type, "Selected location", t.place || "", ...t.point];
   if (active !== id) {
     dest = 0;
     active = id;
@@ -88,13 +88,13 @@ function prepare(t) {
   }
   $("jrz").classList.toggle("on", !city);
   $("elp").classList.toggle("on", !!city);
-  $("gps").textContent = mode || "Usar GPS";
+  $("gps").textContent = mode || "Use GPS";
 }
 function switchCity(i) {
   if (official(current()) && chosen && chosen[0] !== i)
-    return toast("El destino de esta misión ya está confirmado.");
+    return toast("The destination for this quest is confirmed.");
   if (official(current()) && current().point)
-    return toast("El destino está fijado en el mapa.");
+    return toast("The destination is pinned on the map.");
   city = i;
   localStorage.duoCity = i;
   resetOrigin();
@@ -155,10 +155,10 @@ function drawMap() {
   marker(
     origin(),
     mode === "GPS"
-      ? "Mi ubicación"
+      ? "My location"
       : mode
-        ? "Inicio manual"
-        : "Inicio de ejemplo",
+        ? "Custom start"
+        : "Sample start",
     "start",
     "player",
     originMenu,
@@ -188,14 +188,14 @@ function drawMap() {
   if (chosen) bounds.push(coords(chosen));
   centerMap();
   if (!chosen) {
-    $("routeInfo").textContent = mode || "Origen de ejemplo · Cambiar";
+    $("routeInfo").textContent = mode || "Sample start · Change";
     return;
   }
-  let prefix = mode || "Ejemplo";
+  let prefix = mode || "Sample";
   if (!position && dest === defaults[city]) return paint(demos[city], prefix);
   let k = origin().join(",") + "-" + coords(chosen).join(",");
   if (cache.has(k)) return paint(cache.get(k), prefix);
-  $("routeInfo").textContent = prefix + " · Calculando ruta…";
+  $("routeInfo").textContent = prefix + " · Calculating route…";
   routeTimer = setTimeout(
     async () => {
       if (token !== seq) return;
@@ -216,7 +216,7 @@ function drawMap() {
       } catch {
         if (token === seq)
           $("routeInfo").textContent =
-            "Sin ruta · " + km(distance(chosen)) + " en línea recta";
+            "Route unavailable · " + km(distance(chosen)) + " straight-line distance";
       }
     },
     Math.max(220, 1150 - (Date.now() - last)),
@@ -236,41 +236,41 @@ function paint([meters, path], prefix) {
       interactive: false,
       className: weight === 7 ? "track" : "",
     }).addTo(lines);
-  $("routeInfo").innerHTML = prefix + " · <b>" + km(meters) + "</b> en auto";
+  $("routeInfo").innerHTML = prefix + " · <b>" + km(meters) + "</b> by car";
   centerMap();
 }
 function originMenu() {
   show(
-    "Punto de partida",
-    "<p>Elige un origen en " +
+    "Starting point",
+    "<p>Choose a starting point in " +
       cities[city] +
-      ". Tu pareja verá el destino que aceptes. Tu ubicación no se guarda en el perfil.</p><p class=tiny>Para calcular la ruta, tu navegador envía el origen y el destino a OSRM. OpenStreetMap recibe el área del mapa que consultas. El GPS se consulta una vez.</p>" +
-      button("Usar mi ubicación", "locateMe()") +
-      button("Marcar inicio en el mapa", "manual()", "secondary") +
-      button("Volver al ejemplo", "resetOrigin()", "secondary"),
+      ". Your partner sees the destination you accept. Your location is never saved to your profile.</p><p class=tiny>Your browser sends the start and destination to OSRM for routing. OpenStreetMap receives the map area you view. GPS checks your position once.</p>" +
+      button("Use my location", "locateMe()") +
+      button("Set start on map", "manual()", "secondary") +
+      button("Use sample start", "resetOrigin()", "secondary"),
   );
 }
 function manual() {
   watch++;
   $("modal").close();
   setting = true;
-  toast("Toca una calle del mapa para fijar el inicio.");
+  toast("Tap a street to set your starting point.");
 }
 function choosePoint() {
   watch++;
   $("modal").close();
   setting = "destination";
-  toast("Toca en el mapa el destino que verá tu pareja.");
+  toast("Tap the map to choose the destination your partner will see.");
 }
 function setPoint(p) {
   if (setting !== "destination") return setOrigin(p, "Manual");
   if (p[0] < 31.55 || p[0] > 32.03 || p[1] < -106.68 || p[1] > -106.1)
-    return toast("Elige un destino en la región.");
+    return toast("Choose a destination in the region.");
   setting = false;
   poi[-1] = [
     city,
     current()?.type,
-    "Punto elegido",
+    "Selected location",
     "",
     ...p.map((n) => +n.toFixed(5)),
   ];
@@ -281,7 +281,7 @@ geo.on("click", (e) => {
 });
 function setOrigin(p, label) {
   if (p[0] < 31.55 || p[0] > 32.03 || p[1] < -106.68 || p[1] > -106.1) {
-    toast("Elige un punto en Juárez o El Paso.");
+    toast("Choose a point in Juárez or El Paso.");
     return;
   }
   position = p.map((x) => +x.toFixed(5));
@@ -293,12 +293,12 @@ function setOrigin(p, label) {
 function locateMe() {
   if (!navigator.geolocation)
     return fail(
-      Error("El GPS no está disponible. Marca un inicio en el mapa."),
+      Error("GPS unavailable. Set a starting point on the map."),
     );
   $("modal").close();
   let id = ++watch;
   setting = false;
-  toast("Buscando tu ubicación…");
+  toast("Finding your location…");
   navigator.geolocation.getCurrentPosition(
     (p) => {
       if (id === watch) {
@@ -308,7 +308,7 @@ function locateMe() {
     },
     () => {
       if (id === watch) {
-        toast("GPS sin acceso. Puedes marcar el inicio en el mapa.");
+        toast("GPS unavailable. Set your starting point on the map.");
         originMenu();
       }
     },
@@ -321,8 +321,8 @@ function lookup(a) {
     (a?.type === "Café" && official(a)
       ? old[a.dest]
       : a?.type === "Flores"
-        ? "Florerías"
-        : a?.type || "Cafeterías")
+        ? "Florists"
+        : questNames[a?.type] || "Coffee shops")
   );
 }
 function mapsURL(a) {
@@ -341,8 +341,8 @@ function placeCard(a) {
     ? (chosen[3] || cities[city]) +
       " · " +
       km(distance(chosen)) +
-      " en línea recta"
-    : "Buscar en Google Maps";
+      " straight-line distance"
+    : "Search Google Maps";
   return (
     '<button class=place onclick="destinations()">' +
     icon("pin") +
@@ -366,20 +366,20 @@ function destinations() {
     locked = official(a);
   let options = locked ? [] : choices;
   show(
-    locked ? "Destino" : "Lugares cercanos",
+    locked ? "Destination" : "Nearby places",
     "<p class=tiny>" +
       cities[city] +
       " · " +
-      (mode || "Inicio de ejemplo") +
-      '. Distancias en línea recta. Confirma horarios antes de salir.</p><a class=action href="' +
+      (mode || "Sample start") +
+      '. Distances are straight-line estimates. Check hours before leaving.</p><a class=action href="' +
       esc(mapsURL(a)) +
       '" target=_blank rel=noopener>' +
-      esc(chosen ? "Ir a " + chosen[2] : "Buscar " + lookup(a)) +
+      esc(chosen ? "Go to " + chosen[2] : "Search for " + lookup(a)) +
       "</a>" +
       (!locked
         ? (a
-            ? button("Marcar destino en el mapa", "choosePoint()", "secondary")
-            : "") + button("Cambiar inicio", "originMenu()", "secondary")
+            ? button("Set destination on map", "choosePoint()", "secondary")
+            : "") + button("Change start", "originMenu()", "secondary")
         : "") +
       options
         .map((i) =>
@@ -395,6 +395,6 @@ function destinations() {
           ),
         )
         .join("") +
-      "<p class=tiny>Selección de OpenStreetMap · diciembre de 2026. El catálogo puede estar incompleto.</p>",
+      "<p class=tiny>OpenStreetMap selection · December 2026. Some places may be missing.</p>",
   );
 }

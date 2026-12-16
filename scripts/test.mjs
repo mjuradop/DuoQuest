@@ -222,3 +222,17 @@ assert.equal(finalList.wallet.coins, 0);
 assert.equal(finalList.wallet.history.length, 1);
 assert.equal(finalList.rev, offer.rev + 1);
 console.log("OK · concurrent redemptions debit the same balance only once");
+
+assert.deepEqual(
+  ["Go for a walk", "Study programming", "Do laundry", "Check my budget", "Call a friend", "Date night"].map(guess),
+  [0, 1, 2, 3, 4, 5],
+);
+for (const [path, label] of [["/", "Create my duo"], ["/individual", "Add task"]]) {
+  const page = await (await worker.fetch(new Request("https://localhost" + path), env)).text();
+  assert.match(page, /<html lang="?en/);
+  assert.ok(page.includes(label));
+}
+const legacyQuest = await call("send", a.key, { type: "Helado", msg: "Ice cream tonight?" });
+assert.equal(legacyQuest.tasks[0].type, "Helado");
+assert.equal(legacyQuest.tasks[0].msg, "Ice cream tonight?");
+console.log("OK · English UI, bilingual suggestions and existing quest IDs");
