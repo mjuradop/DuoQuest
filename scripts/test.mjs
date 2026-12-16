@@ -195,3 +195,30 @@ assert.equal(purchase.wallet.coins, 0);
 await call("solo.equip", legacy, { rev: 1, sku: 1 }, 409);
 assert.equal((await call("solo.list", legacy)).wallet.coins, 0);
 console.log("OK · existing users receive past credits once");
+
+// Two clients try to redeem the same 10-coin balance at the same revision.
+const raceKey = "f".repeat(64);
+const created = await call("solo.add", raceKey, { title: "Walk", rev: 0 });
+const earned = await call("solo.done", raceKey, {
+  id: created.items[0].id, done: true, rev: created.rev,
+});
+const offer = await call("solo.reward", raceKey, {
+  title: "Coffee", price: 10, rev: earned.rev,
+});
+const redeemOnce = () => worker.fetch(
+  new Request("https://localhost/api", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Duo-Key": raceKey },
+    body: JSON.stringify({
+      action: "solo.redeem", id: offer.wallet.rewards[0].id, rev: offer.rev,
+    }),
+  }),
+  env,
+);
+const results = await Promise.all([redeemOnce(), redeemOnce()]);
+assert.deepEqual(results.map(r => r.status).sort(), [200, 409]);
+const finalList = await call("solo.list", raceKey);
+assert.equal(finalList.wallet.coins, 0);
+assert.equal(finalList.wallet.history.length, 1);
+assert.equal(finalList.rev, offer.rev + 1);
+console.log("OK · concurrent redemptions debit the same balance only once");
